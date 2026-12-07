@@ -28,11 +28,11 @@ patches:
 # Imágenes por digest: NO se editan a mano.
 #   scripts/set-service-images.sh meridian-orders dev sha-<commit>
 images:
-- digest: sha256:adb69281bfc6d91d5d5f6427e9873d6064742494d2db2902b98ee199c87b332d
+- digest: sha256:036fb6f2302d6b9b387edb8fb365f9194e246adb73e77184b2dac2a236202aaa
   name: ghcr.io/elpalmeral-org/meridian-orders-backend
   newName: ghcr.io/elpalmeral-org/meridian-orders-backend
-  newTag: sha-635f8b8
-- digest: sha256:9fce2291adc11fe2423141a9913ee230108308ea8082bf8cb1c505856743deb8
+  newTag: sha-db0484f
+- digest: sha256:8874f32188f0044ee29bc52267274b922a6f65a542c0ba7638ced77ee571e3e1
   name: ghcr.io/elpalmeral-org/meridian-orders-frontend
   newName: ghcr.io/elpalmeral-org/meridian-orders-frontend
-  newTag: sha-635f8b8
+  newTag: sha-db0484f
