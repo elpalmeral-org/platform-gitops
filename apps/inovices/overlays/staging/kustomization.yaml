@@ -1,0 +1,29 @@
+# Entorno staging · recibe cada release X.Y.Z por PR del bot; lo fusiona una persona.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: inovices-staging
+
+resources:
+- ../../base
+
+configMapGenerator:
+- behavior: replace
+  literals:
+  - INOVICES_ENVIRONMENT=staging
+  - OTEL_SERVICE_NAME=inovices
+  - OTEL_EXPORTER_OTLP_ENDPOINT=http://192.168.0.6:4317
+  - OTEL_RESOURCE_ATTRIBUTES=environment=staging
+  name: inovices-config
+
+patches:
+- patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: inovices-staging.apl.elpalmeral.es
+  target:
+    kind: Ingress
+    name: inovices
+
+# Sin imágenes todavía: nace sin dar de alta (ADR 0035).
+#   scripts/promote-service.sh inovices staging X.Y.Z   (lo lanza la release de inovices)
