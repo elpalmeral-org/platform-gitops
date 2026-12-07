@@ -1,0 +1,30 @@
+# Entorno dev · se actualiza automáticamente con cada merge en main de invoices.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: invoices-dev
+
+resources:
+- ../../base
+
+configMapGenerator:
+- behavior: replace
+  literals:
+  - INVOICES_ENVIRONMENT=dev
+  - OTEL_SERVICE_NAME=invoices
+  - OTEL_EXPORTER_OTLP_ENDPOINT=http://192.168.0.6:4317
+  - OTEL_RESOURCE_ATTRIBUTES=environment=dev
+  name: invoices-config
+
+patches:
+- patch: |-
+    - op: replace
+      path: /spec/rules/0/host
+      value: invoices-dev.apl.elpalmeral.es
+  target:
+    kind: Ingress
+    name: invoices
+
+# Sin imágenes todavía: nace sin dar de alta (ADR 0035). Las fija el primer publish.yml real del
+# repo nuevo, por scripts/promote-service.sh invoices dev sha-<commit> — y entonces se
+# descomenta "- env: dev" en addons/invoices.yaml para que Argo CD lo sincronice.
