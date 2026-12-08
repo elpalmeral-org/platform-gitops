@@ -24,7 +24,12 @@ patches:
   target:
     kind: Ingress
     name: invoices
-
-# Sin imágenes todavía: nace sin dar de alta (ADR 0035). Las fija el primer publish.yml real del
-# repo nuevo, por scripts/promote-service.sh invoices dev sha-<commit> — y entonces se
-# descomenta "- env: dev" en addons/invoices.yaml para que Argo CD lo sincronice.
+images:
+- digest: sha256:329c81f2db04ab757850d19fa1bf8b2e520bc2556c64831676090b64649b5f83
+  name: ghcr.io/elpalmeral-org/invoices-backend
+  newName: ghcr.io/elpalmeral-org/invoices-backend
+  newTag: sha-7bd9924
+- digest: sha256:764e39a1030425d81f85ad23fcc21e68e9a5def8cd946d59fe7c7e91e0f0607d
+  name: ghcr.io/elpalmeral-org/invoices-frontend
+  newName: ghcr.io/elpalmeral-org/invoices-frontend
+  newTag: sha-7bd9924
