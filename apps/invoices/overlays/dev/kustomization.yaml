@@ -6,6 +6,7 @@ namespace: invoices-dev
 
 resources:
 - ../../base
+- externalsecret.yaml
 
 configMapGenerator:
 - behavior: replace
@@ -14,6 +15,7 @@ configMapGenerator:
   - OTEL_SERVICE_NAME=invoices
   - OTEL_EXPORTER_OTLP_ENDPOINT=http://192.168.0.6:4317
   - OTEL_RESOURCE_ATTRIBUTES=environment=dev
+  - INVOICES_ORDERS_API_URL=https://orders-dev.apl.elpalmeral.es
   name: invoices-config
 
 patches:

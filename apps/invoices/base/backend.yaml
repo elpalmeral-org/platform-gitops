@@ -34,6 +34,11 @@ spec:
           envFrom:
             - configMapRef:
                 name: invoices-config
+            # Tokens de rol (poc-invoices · D7). Opcional: un entorno sin ExternalSecret arranca
+            # y la API falla cerrada (401), en vez de no arrancar.
+            - secretRef:
+                name: invoices-tokens
+                optional: true
           readinessProbe:
             httpGet: { path: /readyz, port: http }
             periodSeconds: 10
