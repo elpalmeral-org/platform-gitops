@@ -14,8 +14,8 @@ spec:
   goTemplateOptions: ["missingkey=error"]
   generators:
     - list:
-        elements: []
-          # - env: dev
+        elements:
+          - env: dev
           # - env: staging
           # - env: prod
   template:
