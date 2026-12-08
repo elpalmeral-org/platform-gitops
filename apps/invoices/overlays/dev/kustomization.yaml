@@ -27,11 +27,11 @@ patches:
     kind: Ingress
     name: invoices
 images:
-- digest: sha256:329c81f2db04ab757850d19fa1bf8b2e520bc2556c64831676090b64649b5f83
+- digest: sha256:ea9343a9a3769f94ae8df4c6d550b9961939ac89f77a4e783bee7d05ee1acf07
   name: ghcr.io/elpalmeral-org/invoices-backend
   newName: ghcr.io/elpalmeral-org/invoices-backend
-  newTag: sha-7bd9924
-- digest: sha256:764e39a1030425d81f85ad23fcc21e68e9a5def8cd946d59fe7c7e91e0f0607d
+  newTag: sha-870f36c
+- digest: sha256:3be97567e1fd5ffb5e4e6892f84b9cab87f5bdd83b623a75c41bae5c00e141cc
   name: ghcr.io/elpalmeral-org/invoices-frontend
   newName: ghcr.io/elpalmeral-org/invoices-frontend
-  newTag: sha-7bd9924
+  newTag: sha-870f36c
